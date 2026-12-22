@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Space Anime &amp; Manga</title>
+<meta name="theme-color" content="#15152B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#15152B;--tone:#2B2B52;--fg:#F1F0F7;--mute:#A9A8C6;--sak:#FF6F9C;--on:#15152B;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#F1F0F7;--tone:#DAD8EA;--fg:#15152B;--mute:#5E5C82;--sak:#D6285F;--on:#fff;color-scheme:light}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.7 'IBM Plex Sans Arabic',system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(68px + env(safe-area-inset-bottom))}
+a{color:inherit}
+header{padding:22px 16px 18px;margin-bottom:18px;background-image:radial-gradient(var(--tone) 1.6px,transparent 2px);background-size:9px 9px;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.brand{font:700 28px/1.2 'Orbitron',sans-serif;color:var(--sak)}
+header p{color:var(--mute);font-size:14px}
+body[data-v=m] header,body[data-v=a] header,body[data-v=read] header{display:none}
+h2{font:600 18px/1.4 'IBM Plex Sans Arabic',sans-serif;padding:0 16px;margin:22px 0 10px}
+.row{display:flex;gap:12px;overflow-x:auto;padding:0 16px 8px}
+.row .card{flex:0 0 128px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:14px;padding:0 16px}
+.card{display:block;text-decoration:none}
+.card img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:5px;background:var(--tone)}
+.card b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;font-size:14px;line-height:1.45;margin-top:6px}
+.card small{color:var(--mute);font-size:12px}
+.search{display:flex;gap:8px;padding:0 16px 16px}
+.search input{flex:1;min-width:0;font:inherit;color:var(--fg);background:var(--tone);border:0;border-radius:5px;padding:10px 12px}
+button,.cta,.chip{font:600 15px/1.4 inherit;font-family:inherit;border:0;border-radius:5px;padding:10px 16px;background:var(--sak);color:var(--on);text-decoration:none;cursor:pointer;display:inline-block}
+.chip{background:var(--tone);color:var(--fg);margin:0 0 8px 8px}
+button.fav{background:var(--tone);color:var(--fg)}button.fav.on{background:var(--sak);color:var(--on)}
+.cta{display:block;margin:14px 16px;text-align:center}
+.msg{padding:28px 16px;color:var(--mute);text-align:center}
+.msg button{margin-top:12px}
+.load::after{content:' …'}
+.back{display:block;padding:14px 16px 0;color:var(--mute);text-decoration:none}
+.hero{display:flex;gap:16px;padding:16px}
+.hero img{width:112px;aspect-ratio:2/3;object-fit:cover;border-radius:5px;background:var(--tone)}
+.hero h1{font:600 22px/1.4 'IBM Plex Sans Arabic',sans-serif;margin-bottom:4px}
+.meta{color:var(--mute);font-size:14px;margin-bottom:10px}
+.desc{padding:0 16px;white-space:pre-line;max-width:70ch;color:var(--fg)}
+.chs{list-style:none;padding:0 16px}
+.chs a{display:flex;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid var(--tone);text-decoration:none}
+.chs i{font-style:normal;color:var(--mute);font-size:13px;flex:none}
+.vid{margin:14px 16px;aspect-ratio:16/9;border-radius:5px;overflow:hidden;background:var(--tone)}
+.vid iframe{width:100%;height:100%;border:0}
+.tags{padding:0 16px}
+nav{position:fixed;inset:auto 0 0;display:flex;background:var(--bg);border-top:1px solid var(--tone);padding-bottom:env(safe-area-inset-bottom)}
+nav a{flex:1;text-align:center;padding:13px 0;text-decoration:none;color:var(--mute);font-size:14px;border-top:3px solid transparent;margin-top:-1px}
+nav a.on{color:var(--fg);border-top-color:var(--sak)}
+body[data-v=read]{padding-bottom:env(safe-area-inset-bottom)}
+body[data-v=read] nav{display:none}
+.rbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:rgba(21,21,43,.94);color:#F1F0F7}
+.rbar a{text-decoration:none}
+body.hide .rbar{display:none}
+.pages{max-width:760px;margin:0 auto}
+.pages img{display:block;width:100%;min-height:60vh;background:var(--tone)}
+.rnav{display:flex;gap:10px;justify-content:center;padding:20px 16px 28px}
+:focus-visible{outline:2px solid var(--sak);outline-offset:2px}
+</style>
+</head>
+<body data-v="home">
+<header><h1 class="brand">Space Anime &amp; Manga</h1><p>اقرأ المانغا وتابع الأنمي في مكان واحد</p></header>
+<main id="app"></main>
+<nav><a href="#/home" data-t="home">الرئيسية</a><a href="#/manga" data-t="manga">مانغا</a><a href="#/anime" data-t="anime">أنمي</a><a href="#/lib" data-t="lib">مكتبتي</a></nav>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PROXY='https://wandering-cell-a933.ayoub69elmardi.workers.dev',YT_KEY='',MUSE='UCGbshtvS9t-8CW11W7TooQg';
+const MD=PROXY||'https://api.mangadex.org',px=u=>PROXY&&u?PROXY+'/img?url='+encodeURIComponent(u):u,RATE='contentRating[]=safe&contentRating[]=suggestive',LANG='translatedLanguage[]=ar&translatedLanguage[]=en';
+let S={q:{manga:'',anime:''},ch:[],mid:null,meta:{}};
+const store={get(){try{return JSON.parse(localStorage.getItem('hibr'))||{fav:{},hist:{}}}catch(e){return{fav:{},hist:{}}}},set(v){try{localStorage.setItem('hibr',JSON.stringify(v))}catch(e){}}};
+async function jget(u){const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json()}
+async function gql(query,variables){const r=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({query,variables})});if(!r.ok)throw new Error(r.status);const j=await r.json();if(j.errors)throw new Error('gql');return j.data}
+const stM={ongoing:'مستمرة',completed:'مكتملة',hiatus:'متوقفة مؤقتاً',cancelled:'ملغاة'};
+const stA={FINISHED:'مكتمل',RELEASING:'يُعرض حالياً',NOT_YET_RELEASED:'لم يُعرض بعد',CANCELLED:'ملغى',HIATUS:'متوقف مؤقتاً'};
+const mTitle=m=>{const a=m.attributes;return(a.altTitles.find(t=>t.ar)||{}).ar||a.title.en||Object.values(a.title)[0]||'—'};
+const mCover=(m,s=256)=>{const c=m.relationships.find(r=>r.type==='cover_art');return c&&c.attributes?px(`https://uploads.mangadex.org/covers/${m.id}/${c.attributes.fileName}.${s}.jpg`):''};
+const mDesc=m=>{const d=m.attributes.description||{};return d.ar||d.en||''};
+const chLabel=c=>{const a=c.attributes;return'فصل '+(a.chapter||'خاص')+(a.title?'، '+a.title:'')};
+const grp=c=>{const g=c.relationships.find(r=>r.type==='scanlation_group');return g&&g.attributes?g.attributes.name:''};
+const dec=s=>{const t=document.createElement('textarea');t.innerHTML=s;return t.value};
+const card=(href,img,t,sub)=>`<a class="card" href="${esc(href)}"><img loading="lazy" src="${esc(img)}" alt=""><b>${esc(t)}</b><small>${esc(sub||'')}</small></a>`;
+const mCard=m=>card('#/m/'+m.id,mCover(m),mTitle(m),stM[m.attributes.status]);
+const aCard=x=>card('#/a/'+x.id,x.coverImage.large,x.title.english||x.title.romaji,[x.format,x.averageScore?'★ '+x.averageScore/10:''].filter(Boolean).join('، '));
+async function mangaList(q){return(await jget(`${MD}/manga?limit=24&includes[]=cover_art&hasAvailableChapters=true&availableTranslatedLanguage[]=ar&availableTranslatedLanguage[]=en&${RATE}&`+(q?'title='+encodeURIComponent(q):'order[followedCount]=desc'))).data}
+async function aniList(q,sort){return(await gql(`query($s:String,$o:[MediaSort]){Page(perPage:24){media(type:ANIME,search:$s,sort:$o,isAdult:false){id title{romaji english} coverImage{large} averageScore format}}}`,{s:q||null,o:[q?'SEARCH_MATCH':sort]})).Page.media}
+async function home(){
+ const[m,a]=await Promise.allSettled([mangaList(''),aniList('','TRENDING_DESC')]);
+ const h=Object.entries(store.get().hist).sort((x,y)=>y[1].time-x[1].time).slice(0,8);
+ const bad=r=>'<p class="msg">تعذّر تحميل هذا القسم.<br><small>'+esc(r&&r.message)+'</small><br><button onclick="route()">إعادة المحاولة</button> <a class="chip" href="#/diag">فحص الاتصال</a></p>';
+ app.innerHTML=(h.length?`<h2>تابع القراءة</h2><div class="row">${h.map(([id,x])=>card('#/m/'+id,x.i,x.n,x.l)).join('')}</div>`:'')+
+ '<h2>مانغا الأكثر متابعة</h2>'+(m.status==='fulfilled'?`<div class="row">${m.value.slice(0,12).map(mCard).join('')}</div>`:bad(m.reason))+
+ '<h2>أنمي رائج الآن</h2>'+(a.status==='fulfilled'?`<div class="row">${a.value.slice(0,12).map(aCard).join('')}</div>`:bad(a.reason));
+}
+async function list(k){
+ const q=S.q[k];
+ app.innerHTML=`<form class="search" onsubmit="return go(event,'${k}')"><input id="q" type="search" value="${esc(q)}" placeholder="${k==='manga'?'ابحث عن مانغا':'ابحث عن أنمي'}" enterkeyhint="search"><button>بحث</button></form>${k==='anime'?'<a class="cta" style="margin-top:0" href="#/watch">شاهد الحلقات الرسمية داخل التطبيق</a>':''}<div id="g" class="grid"><p class="msg load">جارٍ التحميل</p></div>`;
+ const it=k==='manga'?await mangaList(q):await aniList(q,'POPULARITY_DESC');
+ $('#g').innerHTML=it.length?it.map(k==='manga'?mCard:aCard).join(''):'<p class="msg">لا توجد نتائج. جرّب كلمة أخرى أو اكتب العنوان بالإنجليزية.</p>';
+}
+function go(e,k){e.preventDefault();S.q[k]=$('#q').value.trim();route();return false}
+function fav(t,id,b){const s=store.get(),k=t+id;if(s.fav[k])delete s.fav[k];else s.fav[k]={t,id,n:S.meta.t,i:S.meta.img};store.set(s);b.classList.toggle('on',!!s.fav[k]);b.textContent=s.fav[k]?'في مكتبتي':'أضف إلى مكتبتي'}
+async function mDetail(id){
+ const[d,f]=await Promise.all([jget(`${MD}/manga/${id}?includes[]=cover_art`),jget(`${MD}/manga/${id}/feed?limit=500&${LANG}&order[chapter]=desc&${RATE}&includeExternalUrl=0&includes[]=scanlation_group`)]);
+ const m=d.data,t=mTitle(m),st=store.get(),h=st.hist[id],fv=!!st.fav['m'+id];
+ S.mid=id;S.ch=f.data;S.meta={t,img:mCover(m)};
+ app.innerHTML=`<a class="back" href="javascript:history.back()">رجوع</a><div class="hero"><img src="${esc(mCover(m,512))}" alt=""><div><h1>${esc(t)}</h1><p class="meta">${esc(stM[m.attributes.status]||'')}</p><button class="fav${fv?' on':''}" onclick="fav('m','${id}',this)">${fv?'في مكتبتي':'أضف إلى مكتبتي'}</button></div></div>`+
+ (h?`<a class="cta" href="#/read/${esc(h.c)}">تابع القراءة، ${esc(h.l)}</a>`:S.ch.length?`<a class="cta" href="#/read/${S.ch[S.ch.length-1].id}">ابدأ من الفصل الأول</a>`:'')+
+ `<p class="desc">${esc(mDesc(m))}</p><h2>الفصول (${S.ch.length})</h2><ul class="chs">${S.ch.map(c=>`<li><a href="#/read/${c.id}"><span>${esc(chLabel(c))}</span><i>${c.attributes.translatedLanguage==='ar'?'عربي':'English'}${grp(c)?'، '+esc(grp(c)):''}</i></a></li>`).join('')||'<li class="msg">لا توجد فصول قابلة للقراءة هنا حالياً.</li>'}</ul><p class="msg">المصدر MangaDex. اسم مجموعة الترجمة بجانب كل فصل.</p>`;
+}
+async function reader(cid){
+ const d=await jget(`${MD}/at-home/server/${cid}`),hs=d.chapter.hash,pages=d.chapter.dataSaver.map(f=>px(`${d.baseUrl}/data-saver/${hs}/${f}`));
+ const i=S.ch.findIndex(c=>c.id===cid),c=S.ch[i];
+ if(c&&S.mid){const s=store.get();s.hist[S.mid]={c:cid,l:chLabel(c),n:S.meta.t,i:S.meta.img,time:Date.now()};store.set(s)}
+ const nx=i>0?S.ch[i-1].id:null,pv=i>=0&&i<S.ch.length-1?S.ch[i+1].id:null;
+ app.innerHTML=`<div class="rbar"><a href="${S.mid?'#/m/'+S.mid:'#/manga'}">رجوع</a><span>${c?esc(chLabel(c)):''}</span></div><div class="pages" onclick="document.body.classList.toggle('hide')">${pages.map(p=>`<img loading="lazy" src="${esc(p)}" alt="" onload="this.style.minHeight=0" onerror="if(!this.r){this.r=1;this.src+='?r'}">`).join('')}</div><div class="rnav">${pv?`<a class="chip" href="#/read/${pv}">الفصل السابق</a>`:''}${nx?`<a class="cta" style="margin:0" href="#/read/${nx}">الفصل التالي</a>`:''}</div><p class="msg">المصدر MangaDex${c&&grp(c)?'، الترجمة: '+esc(grp(c)):''}</p>`;
+}
+async function aDetail(id){
+ const d=(await gql(`query($id:Int){Media(id:$id,type:ANIME){id title{romaji english} coverImage{extraLarge} description episodes status format seasonYear averageScore genres trailer{id site} externalLinks{site url type} streamingEpisodes{title url site}}}`,{id:+id})).Media;
+ const t=d.title.english||d.title.romaji,fv=!!store.get().fav['a'+id];
+ S.meta={t,img:d.coverImage.extraLarge};
+ const ls=d.externalLinks.filter(l=>l.type==='STREAMING'),info=[stA[d.status],d.episodes?d.episodes+' حلقة':'',d.seasonYear,d.averageScore?'★ '+d.averageScore/10:''].filter(Boolean).join('، ');
+ app.innerHTML=`<a class="back" href="javascript:history.back()">رجوع</a><div class="hero"><img src="${esc(d.coverImage.extraLarge)}" alt=""><div><h1>${esc(t)}</h1><p class="meta">${esc(info)}</p><button class="fav${fv?' on':''}" onclick="fav('a','${id}',this)">${fv?'في مكتبتي':'أضف إلى مكتبتي'}</button></div></div>`+
+ (d.trailer&&d.trailer.site==='youtube'?`<div class="vid"><iframe src="https://www.youtube.com/embed/${esc(d.trailer.id)}" allowfullscreen loading="lazy" title="العرض الدعائي"></iframe></div>`:'')+
+ `<p class="desc">${esc((d.description||'').replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,''))}</p><div id="yt"></div><h2>أين تشاهده</h2><div class="tags">${ls.map(l=>`<a class="chip" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.site)}</a>`).join('')||'<p class="msg">لا توجد روابط مشاهدة رسمية مسجّلة لهذا العمل.</p>'}</div>`+
+ (d.streamingEpisodes.length?`<h2>الحلقات</h2><ul class="chs">${d.streamingEpisodes.slice(0,24).map(e=>`<li><a href="${esc(e.url)}" target="_blank" rel="noopener"><span>${esc(e.title)}</span><i>${esc(e.site)}</i></a></li>`).join('')}</ul>`:'');
+ if(YT_KEY)ytSearch(t);
+}
+function lib(){
+ const s=store.get(),h=Object.entries(s.hist).sort((a,b)=>b[1].time-a[1].time),f=Object.values(s.fav);
+ app.innerHTML=`<h2>تابع القراءة</h2>${h.length?`<div class="grid">${h.map(([id,x])=>card('#/m/'+id,x.i,x.n,x.l)).join('')}</div>`:'<p class="msg">لم تقرأ أي فصل بعد. افتح مانغا وابدأ القراءة، وسيظهر هنا آخر فصل وصلت إليه.</p>'}<h2>المفضلة</h2>${f.length?`<div class="grid">${f.map(x=>card('#/'+x.t+'/'+x.id,x.i,x.n,x.t==='m'?'مانغا':'أنمي')).join('')}</div>`:'<p class="msg">أضف أعمالك المفضلة من صفحة العمل بزر «أضف إلى مكتبتي».</p>'}`;
+}
+function watch(){app.innerHTML=`<a class="back" href="javascript:history.back()">رجوع</a><h2>الحلقات الرسمية</h2><div class="vid"><iframe src="https://www.youtube.com/embed/videoseries?list=UU${MUSE.slice(2)}" allow="fullscreen" allowfullscreen title="Muse Asia"></iframe></div><p class="msg">القناة الرسمية Muse Asia على يوتيوب. الحلقات بترجمة إنجليزية وتختلف حسب بلدك. اختر الحلقة من قائمة المشغّل.</p>`}
+async function ytSearch(t){
+ const el=$('#yt');if(!el)return;
+ try{const j=await jget(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=12&channelId=${MUSE}&q=${encodeURIComponent(t)}&key=${YT_KEY}`);
+ if(j.items.length)el.innerHTML=`<h2>حلقات رسمية داخل التطبيق</h2><div class="vid" id="vp" hidden></div><ul class="chs">${j.items.map(v=>`<li><a href="javascript:void 0" onclick="playYT('${esc(v.id.videoId)}')"><span>${esc(dec(v.snippet.title))}</span></a></li>`).join('')}</ul>`}catch(e){}
+}
+function playYT(id){const v=$('#vp');v.hidden=false;v.innerHTML=`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" allow="autoplay; fullscreen" allowfullscreen></iframe>`;v.scrollIntoView({behavior:'smooth'})}
+async function diag(){
+ const T=[['Worker /ping',PROXY+'/ping'],['MangaDex عبر Worker',MD+'/manga?limit=1'],['MangaDex مباشرة','https://api.mangadex.org/manga?limit=1'],['AniList',0]];
+ app.innerHTML='<a class="back" href="#/home">رجوع</a><h2>فحص الاتصال</h2><ul class="chs" id="dg"></ul>';
+ for(const[n,u]of T){const li=document.createElement('li');li.innerHTML='<a><span>'+n+'</span><i>…</i></a>';$('#dg').append(li);const o=li.querySelector('i');
+  try{const r=u?await fetch(u):await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:'{Media(id:1){id}}'})});o.textContent=r.ok?'يعمل':'خطأ '+r.status}catch(e){o.textContent='فشل: '+e.message}}
+}
+async function route(){
+ const[p,i]=(location.hash.slice(2)||'home').split('/'),id=(i||'').replace(/[^\w-]/g,'');
+ document.body.dataset.v=p;document.body.classList.remove('hide');
+ const tab={m:'manga',a:'anime',read:'manga',watch:'anime'}[p]||p;
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===tab));
+ scrollTo(0,0);app.innerHTML='<p class="msg load">جارٍ التحميل</p>';
+ try{await({home,lib,watch,diag,manga:()=>list('manga'),anime:()=>list('anime'),m:()=>mDetail(id),a:()=>aDetail(id),read:()=>reader(id)}[p]||home)()}
+ catch(e){app.innerHTML='<div class="msg">تعذّر التحميل. تحقق من الاتصال بالإنترنت ثم أعد المحاولة. إن استمر الخطأ مع المانغا فقط، فالسبب غالباً منع المتصفح لطلبات MangaDex، والحل ضبط PROXY.<br><small>'+esc(e&&e.message)+'</small><br><button onclick="route()">إعادة المحاولة</button> <a class="chip" href="#/diag">فحص الاتصال</a></div>'}
+}
+addEventListener('hashchange',route);route();
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
