@@ -73,17 +73,18 @@ const PROXY='https://wandering-cell-a933.ayoub69elmardi.workers.dev',YT_KEY='',M
 const MD=PROXY||'https://api.mangadex.org',px=u=>PROXY&&u?PROXY+'/img?url='+encodeURIComponent(u):u,RATE='contentRating[]=safe&contentRating[]=suggestive',LANG='translatedLanguage[]=ar&translatedLanguage[]=en';
 let S={q:{manga:'',anime:''},ch:[],mid:null,meta:{}};
 const store={get(){try{return JSON.parse(localStorage.getItem('hibr'))||{fav:{},hist:{}}}catch(e){return{fav:{},hist:{}}}},set(v){try{localStorage.setItem('hibr',JSON.stringify(v))}catch(e){}}};
+function imgFb(i){if(!i.t&&PROXY){i.t=1;i.src=px(i.src)}}
 async function jget(u){const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json()}
 async function gql(query,variables){const r=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({query,variables})});if(!r.ok)throw new Error(r.status);const j=await r.json();if(j.errors)throw new Error('gql');return j.data}
 const stM={ongoing:'مستمرة',completed:'مكتملة',hiatus:'متوقفة مؤقتاً',cancelled:'ملغاة'};
 const stA={FINISHED:'مكتمل',RELEASING:'يُعرض حالياً',NOT_YET_RELEASED:'لم يُعرض بعد',CANCELLED:'ملغى',HIATUS:'متوقف مؤقتاً'};
 const mTitle=m=>{const a=m.attributes;return(a.altTitles.find(t=>t.ar)||{}).ar||a.title.en||Object.values(a.title)[0]||'—'};
-const mCover=(m,s=256)=>{const c=m.relationships.find(r=>r.type==='cover_art');return c&&c.attributes?px(`https://uploads.mangadex.org/covers/${m.id}/${c.attributes.fileName}.${s}.jpg`):''};
+const mCover=(m,s=256)=>{const c=m.relationships.find(r=>r.type==='cover_art');return c&&c.attributes?`https://uploads.mangadex.org/covers/${m.id}/${c.attributes.fileName}.${s}.jpg`:''};
 const mDesc=m=>{const d=m.attributes.description||{};return d.ar||d.en||''};
 const chLabel=c=>{const a=c.attributes;return'فصل '+(a.chapter||'خاص')+(a.title?'، '+a.title:'')};
 const grp=c=>{const g=c.relationships.find(r=>r.type==='scanlation_group');return g&&g.attributes?g.attributes.name:''};
 const dec=s=>{const t=document.createElement('textarea');t.innerHTML=s;return t.value};
-const card=(href,img,t,sub)=>`<a class="card" href="${esc(href)}"><img loading="lazy" src="${esc(img)}" alt=""><b>${esc(t)}</b><small>${esc(sub||'')}</small></a>`;
+const card=(href,img,t,sub)=>`<a class="card" href="${esc(href)}"><img loading="lazy" src="${esc(img)}" alt="" onerror="imgFb(this)"><b>${esc(t)}</b><small>${esc(sub||'')}</small></a>`;
 const mCard=m=>card('#/m/'+m.id,mCover(m),mTitle(m),stM[m.attributes.status]);
 const aCard=x=>card('#/a/'+x.id,x.coverImage.large,x.title.english||x.title.romaji,[x.format,x.averageScore?'★ '+x.averageScore/10:''].filter(Boolean).join('، '));
 async function mangaList(q){return(await jget(`${MD}/manga?limit=24&includes[]=cover_art&hasAvailableChapters=true&availableTranslatedLanguage[]=ar&availableTranslatedLanguage[]=en&${RATE}&`+(q?'title='+encodeURIComponent(q):'order[followedCount]=desc'))).data}
@@ -92,7 +93,7 @@ async function home(){
  const[m,a]=await Promise.allSettled([mangaList(''),aniList('','TRENDING_DESC')]);
  const h=Object.entries(store.get().hist).sort((x,y)=>y[1].time-x[1].time).slice(0,8);
  const bad=r=>'<p class="msg">تعذّر تحميل هذا القسم.<br><small>'+esc(r&&r.message)+'</small><br><button onclick="route()">إعادة المحاولة</button> <a class="chip" href="#/diag">فحص الاتصال</a></p>';
- app.innerHTML=(h.length?`<h2>تابع القراءة</h2><div class="row">${h.map(([id,x])=>card('#/m/'+id,x.i,x.n,x.l)).join('')}</div>`:'')+
+ app.innerHTML='<a class="cta" href="#/watch">شاهد الحلقات الرسمية داخل التطبيق</a>'+(h.length?`<h2>تابع القراءة</h2><div class="row">${h.map(([id,x])=>card('#/m/'+id,x.i,x.n,x.l)).join('')}</div>`:'')+
  '<h2>مانغا الأكثر متابعة</h2>'+(m.status==='fulfilled'?`<div class="row">${m.value.slice(0,12).map(mCard).join('')}</div>`:bad(m.reason))+
  '<h2>أنمي رائج الآن</h2>'+(a.status==='fulfilled'?`<div class="row">${a.value.slice(0,12).map(aCard).join('')}</div>`:bad(a.reason));
 }
@@ -108,16 +109,16 @@ async function mDetail(id){
  const[d,f]=await Promise.all([jget(`${MD}/manga/${id}?includes[]=cover_art`),jget(`${MD}/manga/${id}/feed?limit=500&${LANG}&order[chapter]=desc&${RATE}&includeExternalUrl=0&includes[]=scanlation_group`)]);
  const m=d.data,t=mTitle(m),st=store.get(),h=st.hist[id],fv=!!st.fav['m'+id];
  S.mid=id;S.ch=f.data;S.meta={t,img:mCover(m)};
- app.innerHTML=`<a class="back" href="javascript:history.back()">رجوع</a><div class="hero"><img src="${esc(mCover(m,512))}" alt=""><div><h1>${esc(t)}</h1><p class="meta">${esc(stM[m.attributes.status]||'')}</p><button class="fav${fv?' on':''}" onclick="fav('m','${id}',this)">${fv?'في مكتبتي':'أضف إلى مكتبتي'}</button></div></div>`+
+ app.innerHTML=`<a class="back" href="javascript:history.back()">رجوع</a><div class="hero"><img src="${esc(mCover(m,512))}" alt="" onerror="imgFb(this)"><div><h1>${esc(t)}</h1><p class="meta">${esc(stM[m.attributes.status]||'')}</p><button class="fav${fv?' on':''}" onclick="fav('m','${id}',this)">${fv?'في مكتبتي':'أضف إلى مكتبتي'}</button></div></div>`+
  (h?`<a class="cta" href="#/read/${esc(h.c)}">تابع القراءة، ${esc(h.l)}</a>`:S.ch.length?`<a class="cta" href="#/read/${S.ch[S.ch.length-1].id}">ابدأ من الفصل الأول</a>`:'')+
  `<p class="desc">${esc(mDesc(m))}</p><h2>الفصول (${S.ch.length})</h2><ul class="chs">${S.ch.map(c=>`<li><a href="#/read/${c.id}"><span>${esc(chLabel(c))}</span><i>${c.attributes.translatedLanguage==='ar'?'عربي':'English'}${grp(c)?'، '+esc(grp(c)):''}</i></a></li>`).join('')||'<li class="msg">لا توجد فصول قابلة للقراءة هنا حالياً.</li>'}</ul><p class="msg">المصدر MangaDex. اسم مجموعة الترجمة بجانب كل فصل.</p>`;
 }
 async function reader(cid){
- const d=await jget(`${MD}/at-home/server/${cid}`),hs=d.chapter.hash,pages=d.chapter.dataSaver.map(f=>px(`${d.baseUrl}/data-saver/${hs}/${f}`));
+ const d=await jget(`${MD}/at-home/server/${cid}`),hs=d.chapter.hash,pages=d.chapter.dataSaver.map(f=>`${d.baseUrl}/data-saver/${hs}/${f}`);
  const i=S.ch.findIndex(c=>c.id===cid),c=S.ch[i];
  if(c&&S.mid){const s=store.get();s.hist[S.mid]={c:cid,l:chLabel(c),n:S.meta.t,i:S.meta.img,time:Date.now()};store.set(s)}
  const nx=i>0?S.ch[i-1].id:null,pv=i>=0&&i<S.ch.length-1?S.ch[i+1].id:null;
- app.innerHTML=`<div class="rbar"><a href="${S.mid?'#/m/'+S.mid:'#/manga'}">رجوع</a><span>${c?esc(chLabel(c)):''}</span></div><div class="pages" onclick="document.body.classList.toggle('hide')">${pages.map(p=>`<img loading="lazy" src="${esc(p)}" alt="" onload="this.style.minHeight=0" onerror="if(!this.r){this.r=1;this.src+='?r'}">`).join('')}</div><div class="rnav">${pv?`<a class="chip" href="#/read/${pv}">الفصل السابق</a>`:''}${nx?`<a class="cta" style="margin:0" href="#/read/${nx}">الفصل التالي</a>`:''}</div><p class="msg">المصدر MangaDex${c&&grp(c)?'، الترجمة: '+esc(grp(c)):''}</p>`;
+ app.innerHTML=`<div class="rbar"><a href="${S.mid?'#/m/'+S.mid:'#/manga'}">رجوع</a><span>${c?esc(chLabel(c)):''}</span></div><div class="pages" onclick="document.body.classList.toggle('hide')">${pages.map(p=>`<img loading="lazy" src="${esc(p)}" alt="" onload="this.style.minHeight=0" onerror="imgFb(this)">`).join('')}</div><div class="rnav">${pv?`<a class="chip" href="#/read/${pv}">الفصل السابق</a>`:''}${nx?`<a class="cta" style="margin:0" href="#/read/${nx}">الفصل التالي</a>`:''}</div><p class="msg">المصدر MangaDex${c&&grp(c)?'، الترجمة: '+esc(grp(c)):''}</p>`;
 }
 async function aDetail(id){
  const d=(await gql(`query($id:Int){Media(id:$id,type:ANIME){id title{romaji english} coverImage{extraLarge} description episodes status format seasonYear averageScore genres trailer{id site} externalLinks{site url type} streamingEpisodes{title url site}}}`,{id:+id})).Media;
@@ -126,7 +127,7 @@ async function aDetail(id){
  const ls=d.externalLinks.filter(l=>l.type==='STREAMING'),info=[stA[d.status],d.episodes?d.episodes+' حلقة':'',d.seasonYear,d.averageScore?'★ '+d.averageScore/10:''].filter(Boolean).join('، ');
  app.innerHTML=`<a class="back" href="javascript:history.back()">رجوع</a><div class="hero"><img src="${esc(d.coverImage.extraLarge)}" alt=""><div><h1>${esc(t)}</h1><p class="meta">${esc(info)}</p><button class="fav${fv?' on':''}" onclick="fav('a','${id}',this)">${fv?'في مكتبتي':'أضف إلى مكتبتي'}</button></div></div>`+
  (d.trailer&&d.trailer.site==='youtube'?`<div class="vid"><iframe src="https://www.youtube.com/embed/${esc(d.trailer.id)}" allowfullscreen loading="lazy" title="العرض الدعائي"></iframe></div>`:'')+
- `<p class="desc">${esc((d.description||'').replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,''))}</p><div id="yt"></div><h2>أين تشاهده</h2><div class="tags">${ls.map(l=>`<a class="chip" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.site)}</a>`).join('')||'<p class="msg">لا توجد روابط مشاهدة رسمية مسجّلة لهذا العمل.</p>'}</div>`+
+ `<p class="desc">${esc((d.description||'').replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,''))}</p><a class="cta" href="#/watch">شاهد حلقات رسمية داخل التطبيق</a><div id="yt"></div><h2>أين تشاهده</h2><div class="tags">${ls.map(l=>`<a class="chip" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.site)}</a>`).join('')||'<p class="msg">لا توجد روابط مشاهدة رسمية مسجّلة لهذا العمل.</p>'}</div>`+
  (d.streamingEpisodes.length?`<h2>الحلقات</h2><ul class="chs">${d.streamingEpisodes.slice(0,24).map(e=>`<li><a href="${esc(e.url)}" target="_blank" rel="noopener"><span>${esc(e.title)}</span><i>${esc(e.site)}</i></a></li>`).join('')}</ul>`:'');
  if(YT_KEY)ytSearch(t);
 }
@@ -134,7 +135,7 @@ function lib(){
  const s=store.get(),h=Object.entries(s.hist).sort((a,b)=>b[1].time-a[1].time),f=Object.values(s.fav);
  app.innerHTML=`<h2>تابع القراءة</h2>${h.length?`<div class="grid">${h.map(([id,x])=>card('#/m/'+id,x.i,x.n,x.l)).join('')}</div>`:'<p class="msg">لم تقرأ أي فصل بعد. افتح مانغا وابدأ القراءة، وسيظهر هنا آخر فصل وصلت إليه.</p>'}<h2>المفضلة</h2>${f.length?`<div class="grid">${f.map(x=>card('#/'+x.t+'/'+x.id,x.i,x.n,x.t==='m'?'مانغا':'أنمي')).join('')}</div>`:'<p class="msg">أضف أعمالك المفضلة من صفحة العمل بزر «أضف إلى مكتبتي».</p>'}`;
 }
-function watch(){app.innerHTML=`<a class="back" href="javascript:history.back()">رجوع</a><h2>الحلقات الرسمية</h2><div class="vid"><iframe src="https://www.youtube.com/embed/videoseries?list=UU${MUSE.slice(2)}" allow="fullscreen" allowfullscreen title="Muse Asia"></iframe></div><p class="msg">القناة الرسمية Muse Asia على يوتيوب. الحلقات بترجمة إنجليزية وتختلف حسب بلدك. اختر الحلقة من قائمة المشغّل.</p>`}
+function watch(){app.innerHTML=`<a class="back" href="javascript:history.back()">رجوع</a><h2>الحلقات الرسمية</h2><div class="vid"><iframe src="https://www.youtube.com/embed/videoseries?list=UU${MUSE.slice(2)}" allow="fullscreen" allowfullscreen title="Muse Asia"></iframe></div><p class="msg">القناة الرسمية Muse Asia على يوتيوب. الحلقات بترجمة إنجليزية وتختلف حسب بلدك. اختر الحلقة من قائمة المشغّل.</p><div class="tags"><a class="chip" href="https://www.youtube.com/channel/${MUSE}" target="_blank" rel="noopener">افتح القناة في يوتيوب</a></div>`}
 async function ytSearch(t){
  const el=$('#yt');if(!el)return;
  try{const j=await jget(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=12&channelId=${MUSE}&q=${encodeURIComponent(t)}&key=${YT_KEY}`);
